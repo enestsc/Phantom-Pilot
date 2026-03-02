@@ -1,0 +1,6 @@
+<RCC>
+    <qresource prefix="/">
+        <file>player.png</file>
+        <file>turret.png</file>
+    </qresource>
+</RCC>

@@ -1,0 +1,21 @@
+# Python / Yapay Zeka
+venv/
+__pycache__/
+*.pyc
+
+# C++ / Qt Creator Derleme (Build) Dosyaları
+build/
+build-*/
+untitled/build*/
+*.o
+*.a
+*.stash
+.qmake.stash
+CMakeCache.txt
+CMakeFiles/
+Makefile
+*.cmake
+
+# İşletim Sistemi Artıkları
+.DS_Store
+Thumbs.db
