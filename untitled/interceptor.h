@@ -9,6 +9,7 @@ class Interceptor : public QObject, public QGraphicsPixmapItem { // DEĞİŞTİ
 public:
     Interceptor(Player *targetPlayer, QGraphicsItem *parent = nullptr);
     void aimAt(double targetX, double targetY);
+    QColor bulletColor = Qt::yellow; // Varsayılan renk
 public slots:
     void shoot();
 private:

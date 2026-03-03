@@ -7,11 +7,11 @@
 
 extern MainWindow * w;
 
-InterceptorBullet::InterceptorBullet(double angle, QGraphicsItem *parent)
-    : QGraphicsRectItem(parent), m_angle(angle)
+InterceptorBullet::InterceptorBullet(double angle, QColor color, QGraphicsItem *parent)
+    : QObject(), QGraphicsRectItem(parent), m_angle(angle) // QObject eklendi
 {
     setRect(0, 0, 8, 4);
-    setBrush(Qt::yellow);
+    setBrush(color); // YENİ: Gelen rengi mermiye boya!
     setPen(Qt::NoPen);
 
     QTimer *timer = new QTimer(this);

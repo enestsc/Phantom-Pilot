@@ -26,8 +26,7 @@ void Interceptor::aimAt(double targetX, double targetY) {
 
 void Interceptor::shoot() {
     if (w && w->isGameRunning) {
-        InterceptorBullet *bullet = new InterceptorBullet(rotation());
-
+        InterceptorBullet *bullet = new InterceptorBullet(rotation(), bulletColor);
         // Merminin namlu ucundan çıkması için matematik (Yarıçap kadar ilerlet)
         double rad = rotation() * M_PI / 180.0;
         double radius = 40;

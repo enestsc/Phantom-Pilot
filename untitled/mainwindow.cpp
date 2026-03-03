@@ -33,6 +33,17 @@ MainWindow::MainWindow(QWidget *parent)
     t2 = new Interceptor(player); t2->setPos(1100, 40); scene->addItem(t2);
     t3 = new Interceptor(player); t3->setPos(40, 700); scene->addItem(t3);
     t4 = new Interceptor(player); t4->setPos(1100, 700); scene->addItem(t4);
+    t1 = new Interceptor(player); t1->setPos(40, 40); scene->addItem(t1);
+    t1->bulletColor = Qt::red; // Kırmızı (Blinky)
+
+    t2 = new Interceptor(player); t2->setPos(1100, 40); scene->addItem(t2);
+    t2->bulletColor = Qt::magenta; // Pembe (Pinky)
+
+    t3 = new Interceptor(player); t3->setPos(40, 700); scene->addItem(t3);
+    t3->bulletColor = Qt::cyan; // Mavi (Inky)
+
+    t4 = new Interceptor(player); t4->setPos(1100, 700); scene->addItem(t4);
+    t4->bulletColor = QColor(255, 165, 0); // Turuncu (Clyde)
 
     // --- ARTAN ZORLUK VE ZAMANLAYICILAR --- (Çift yazılan kod düzeltildi)
     int initialShootSpeed = 2000;
@@ -44,14 +55,14 @@ MainWindow::MainWindow(QWidget *parent)
     connect(shootTimer, &QTimer::timeout, t4, &Interceptor::shoot);
     shootTimer->start(initialShootSpeed);
 
-    QTimer *difficultyTimer = new QTimer(this);
-    connect(difficultyTimer, &QTimer::timeout, this, [=]() mutable {
-        if (initialShootSpeed > 400) {
-            initialShootSpeed -= 200;
-            shootTimer->setInterval(initialShootSpeed);
-        }
-    });
-    difficultyTimer->start(5000);
+    // QTimer *difficultyTimer = new QTimer(this);
+    // connect(difficultyTimer, &QTimer::timeout, this, [=]() mutable {
+    //     if (initialShootSpeed > 400) {
+    //         initialShootSpeed -= 200;
+    //         shootTimer->setInterval(initialShootSpeed);
+    //     }
+    // });
+    // difficultyTimer->start(5000);
 
     aiCommanderTimer = new QTimer(this);
     connect(aiCommanderTimer, &QTimer::timeout, this, &MainWindow::askCommanderAI);
